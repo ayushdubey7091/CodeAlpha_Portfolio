@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ayush Dubey — Full Stack MERN Developer</title>
+  <meta name="description" content="Ayush Dubey — Final year B.Tech CSE student, Full Stack MERN Developer & Machine Learning Enthusiast." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220; --panel:#0f1724; --card:#101b2d; --text:#e6eef7; --muted:#9fb2c7;
+      --accent:#22d3ee; --accent-2:#2563eb; --radius:18px; --gap:20px; --maxw:1140px;
+      color-scheme: dark;
+    }
+    
+    
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--text);
+      background:linear-gradient(120deg,#0b1220,#0f1b3d,#0b1220);
+      background-size:400% 400%;
+      animation:gradientBG 18s ease infinite;
+    }
+
+    .container{max-width:var(--maxw);margin:auto;padding:28px}
+
+    /* NAV */
+    header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .logo{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#021}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500}
+    nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;margin-top:34px}
+    .hero-card{background:linear-gradient(180deg,#0f1f3c,#0b152b);border-radius:var(--radius);padding:34px;box-shadow:0 30px 70px rgba(2,6,23,.55)}
+    .hero h1{margin:0 0 8px;font-size:2.2rem}
+    .hero p{color:var(--muted);line-height:1.7}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .chip{background:rgba(255,255,255,.07);padding:6px 14px;border-radius:999px;font-size:.85rem}
+    .cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+    .btn{border:0;border-radius:14px;padding:12px 20px;font-weight:600;cursor:pointer;text-decoration:none}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#011}
+    .btn.outline{background:transparent;border:1px solid rgba(255,255,255,.12);color:var(--text)}
+
+    .profile{background:linear-gradient(180deg,#0f1f3c,#0b152b);border-radius:var(--radius);padding:24px;text-align:center}
+    .avatar{width:150px;height:150px;margin:0 auto 10px;border-radius:18px;display:grid;place-items:center;font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,#1d4ed8,#22d3ee)}
+
+    section{margin-top:50px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .section-title h2{margin:0;font-size:1.8rem}
+
+    .card{background:linear-gradient(180deg,#0f1f3c,#0b152b);border-radius:var(--radius);padding:26px;box-shadow:0 20px 44px rgba(2,6,23,.5)}
+
+    /* ABOUT */
+    .about p{color:var(--muted);line-height:1.8}
+
+    /* SKILLS */
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .skill{display:flex;flex-direction:column;gap:8px}
+    .skill .label{display:flex;justify-content:space-between;font-size:.9rem}
+    .bar{height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+    .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+    /* PROJECTS */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .project{transition:.25s}
+    .project:hover{transform:translateY(-10px) scale(1.01)}
+    .project h3{margin:.2em 0}
+    .pill{display:inline-block;margin-top:8px;background:rgba(255,255,255,.08);padding:6px 12px;border-radius:999px;font-size:.8rem;color:var(--muted)}
+
+    /* EXPERIENCE */
+    .timeline{display:grid;gap:18px}
+    .timeline strong{font-size:1rem}
+
+    /* STATS (EXTRA SECTION) */
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .stat{text-align:center}
+    .stat h3{margin:0;font-size:1.8rem;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+    /* CONTACT */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:var(--text);outline:none;font-family:inherit}
+    textarea{min-height:120px}
+
+    footer{text-align:center;color:var(--muted);margin:50px 0 10px}
+
+    /* REVEAL ANIMATION */
+    .reveal{opacity:0;transform:translateY(16px);transition:all .7s cubic-bezier(.2,.9,.3,1)}
+    .reveal.show{opacity:1;transform:none}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .skills-grid,.projects-grid,.stats{grid-template-columns:repeat(2,1fr)}
+    }
+    @keyframes gradientBG{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    @media(max-width:560px){
+      nav{display:none}
+      .skills-grid,.projects-grid,.stats{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand"><div class="logo">AD</div>Ayush Dubey</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero reveal">
+    <div class="hero-card">
+      <h1>Hi, I'm Ayush Dubey</h1>
+      <p>Final-year B.Tech Computer Science student, passionate about building scalable full‑stack applications using the MERN stack and solving real‑world problems with Machine Learning.</p>
+      <div class="chips">
+        <span class="chip">MERN Stack</span>
+        <span class="chip">Machine Learning</span>
+        <span class="chip">Java & DSA</span>
+        <span class="chip">Open to Opportunities</span>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn outline" href="#contact">Hire Me</a>
+        <a class="btn outline" href="#" onclick="downloadResume(event)">Download Resume</a>
+      </div>
+    </div>
+    <div class="profile">
+      <div class="avatar">AD</div>
+      <strong>Ayush Dubey</strong>
+      <div class="muted">Full Stack MERN Developer</div>
+      <div class="muted">Machine Learning Enthusiast</div>
+      <div class="muted" style="margin-top:8px">India</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  
+  
+
+  <section id="about" class="card about reveal">
+    <div class="section-title"><h2>About Me</h2></div>
+    <p>I am a final‑year Computer Science undergraduate with strong hands‑on experience in full‑stack web development using React, Node.js, Express and MongoDB. I also work with Machine Learning models for security and automation‑based applications. My key projects include a Phishing Website Detection System using ML and a full‑stack Hospital Management System. I have completed virtual internships in Frontend Development and AI & Machine Learning and I actively build projects to sharpen my software engineering skills.</p>
+  </section>
+
+  <!-- STATS (EXTRA VALUE) -->
+  <section class="stats reveal">
+    <div class="card stat"><h3>10+</h3><p class="muted">Mini Projects</p></div>
+    <div class="card stat"><h3>2</h3><p class="muted">Major Projects</p></div>
+    <div class="card stat"><h3>2</h3><p class="muted">Virtual Internships</p></div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="card reveal">
+    <div class="section-title"><h2>Skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill"><div class="label"><span>HTML & CSS</span><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div>
+      <div class="skill"><div class="label"><span>JavaScript</span><span>80%</span></div><div class="bar"><i style="width:80%"></i></div></div>
+      <div class="skill"><div class="label"><span>React</span><span>78%</span></div><div class="bar"><i style="width:78%"></i></div></div>
+      <div class="skill"><div class="label"><span>Node & Express</span><span>75%</span></div><div class="bar"><i style="width:75%"></i></div></div>
+      <div class="skill"><div class="label"><span>MongoDB</span><span>72%</span></div><div class="bar"><i style="width:72%"></i></div></div>
+      <div class="skill"><div class="label"><span>Java & DSA</span><span>74%</span></div><div class="bar"><i style="width:74%"></i></div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <div class="section-title"><h2>Projects</h2></div>
+    <div class="projects-grid">
+      <div class="card project">
+        <h3>Phishing Website Detection System</h3>
+        <div class="muted">Machine Learning, Python</div>
+        <p class="muted">ML‑based system that analyzes URL and website features to classify malicious phishing sites and improve cyber security awareness.</p>
+        <span class="pill">Featured</span>
+      </div>
+      <div class="card project">
+        <h3>Hospital Management System</h3>
+        <div class="muted">MERN Stack</div>
+        <p class="muted">Complete full‑stack system for managing patients, appointments, billing and staff authentication.</p>
+        <span class="pill">Featured</span>
+      </div>
+      <div class="card project">
+        <h3>MERN CRUD Applications</h3>
+        <div class="muted">React, Node, MongoDB</div>
+        <p class="muted">Collection of mini full‑stack applications demonstrating REST APIs, authentication and dashboard UI.</p>
+        <span class="pill">Practice</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="card reveal">
+    <div class="section-title"><h2>Experience</h2></div>
+    <div class="timeline">
+      <div>
+        <strong>Frontend Developer Intern — CodeAlpha</strong>
+        <div class="muted">Built responsive interfaces, landing pages and interactive components using HTML, CSS and JavaScript.</div>
+      </div>
+      <div>
+        <strong>AI & Machine Learning Intern — AICTE EduSkills (8 Weeks)</strong>
+        <div class="muted">Worked on data preprocessing, supervised learning models and practical ML workflows.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBBIES -->
+  <section class="card reveal">
+    <div class="section-title"><h2>Hobbies & Interests</h2></div>
+    <p class="muted">A few activities that keep me balanced, creative and energetic outside of coding.</p>
+    <div class="stats">
+      <div class="card stat"><h3>🎧</h3><p class="muted">Music Lover</p></div>
+      <div class="card stat"><h3>🏸</h3><p class="muted">Badminton Player</p></div>
+      <div class="card stat"><h3>🏃‍♂️</h3><p class="muted">Running & Fitness</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="card reveal">
+    <div class="section-title"><h2>Contact Me</h2></div>
+    <p class="muted">Interested in collaborating or hiring me? Send a message.</p>
+    <form onsubmit="handleContact(event)">
+      <div class="contact-grid">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+      </div>
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <div class="cta">
+        <button class="btn primary">Send Message</button>
+      </div>
+    </form>
+  </section>
+
+  <footer>© <span id="year"></span> Ayush Dubey • MERN • ML • Java • DSA</footer>
+
+</main>
+
+<script>
+  
+  
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show') })
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  function handleContact(e){
+    e.preventDefault();
+    alert('Your message has been captured locally. Connect your email backend to receive messages.');
+    e.target.reset();
+  }
+  function downloadResume(e){
+    e.preventDefault();
+    alert('Attach your resume PDF and update the link to enable download.');
+  }
+</script>
+</body>
+</html>
